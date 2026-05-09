@@ -1,0 +1,92 @@
+openapi: 3.0.3
+info:
+  title: Workshop API - Progra 3
+  version: 1.0.0
+paths:
+  /api/v1:
+    get:
+      tags:
+        - workshop
+      summary: Health check de la API
+      operationId: getWorkshopHealth
+      responses:
+        '200':
+          description: OK
+  /api/v1/saludos:
+    get:
+      tags:
+        - workshop
+      summary: Obtener saludo
+      operationId: saludarPorGet
+      parameters:
+        - name: nombre
+          in: query
+          schema:
+            type: string
+            default: Mundo
+      responses:
+        '200':
+          description: OK
+    post:
+      tags:
+        - workshop
+      summary: Crear saludo
+      operationId: saludarPorPost
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaludoRequest'
+      responses:
+        '200':
+          description: OK
+  /api/v1/simulaciones/prestamo:
+    post:
+      tags:
+        - simulaciones
+      summary: Simular un préstamo
+      operationId: simularPrestamo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrestamoRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PrestamoResponse'
+  /api/v1/demo/estado/singleton:
+    get:
+      tags:
+        - demo-estado
+      operationId: getEstadoSingleton
+      responses:
+        '200':
+          description: OK
+
+components:
+  schemas:
+    SaludoRequest:
+      type: object
+      properties:
+        nombre:
+          type: string
+    PrestamoRequest:
+      type: object
+      properties:
+        monto:
+          type: number
+        tasa:
+          type: number
+        plazo:
+          type: integer
+    PrestamoResponse:
+      type: object
+      properties:
+        cuotaMensual:
+          type: number
+        totalIntereses:
+          type: number
